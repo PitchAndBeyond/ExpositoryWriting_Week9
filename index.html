@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 9 — Activity Handouts · Research Summaries &amp; Editorials</title>
+<style>
+  :root{
+    --navy:#1F2A5E; --gold:#C9A227; --ink:#1B2340; --muted:#4A5372;
+    --bg:#F3F5FA; --card:#FFFFFF; --border:#D3D9E6;
+    --green:#E6F3EA; --greenDk:#2E7D4F; --blue:#DCE6FA;
+  }
+  *{box-sizing:border-box}
+  html{font-size:18px}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Calibri,"Segoe UI",Carlito,Arial,sans-serif;line-height:1.5}
+  h1,h2,h3{font-family:Cambria,Georgia,"Times New Roman",serif;color:var(--navy);line-height:1.25;margin:0}
+  .wrap{max-width:900px;margin:0 auto;padding:0 20px 60px}
+
+  header.site{background:var(--navy);color:#fff;padding:36px 20px 30px}
+  header.site .wrap{padding-bottom:0}
+  .kicker{font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);font-size:1rem}
+  header.site h1{color:#fff;font-size:2.2rem;margin:.3rem 0 .2rem}
+  header.site p{margin:0;color:#D7DDF0;font-style:italic}
+  nav.toc{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+  nav.toc a{color:#fff;text-decoration:none;border:1.5px solid var(--gold);border-radius:8px;padding:6px 14px;background:#26336E}
+  nav.toc a:hover,nav.toc a:focus{background:var(--gold);color:var(--navy)}
+  .toolbar{display:flex;justify-content:flex-end;gap:10px;margin:20px 0 0}
+  button{font:inherit;font-size:1rem;cursor:pointer;border-radius:8px;border:1.5px solid var(--navy);padding:6px 16px;background:#fff;color:var(--navy)}
+  button.primary{background:var(--navy);color:#fff}
+
+  .card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:22px 26px;margin-top:22px;box-shadow:0 2px 6px rgba(31,42,94,.06)}
+  .names{display:grid;grid-template-columns:2fr 2fr 1fr;gap:16px}
+  label{display:block;font-weight:700;color:var(--navy)}
+  input[type=text],input[type=date],textarea{width:100%;font:inherit;font-size:1rem;color:var(--ink);border:1px solid var(--border);border-radius:6px;padding:8px 10px;background:#fff;margin-top:4px}
+  textarea{resize:vertical;line-height:1.6}
+  input:focus,textarea:focus{outline:3px solid rgba(201,162,39,.45);border-color:var(--gold)}
+
+  .howto ul{margin:.5rem 0 0;padding-left:1.2rem}
+  .howto li{margin:.25rem 0}
+
+  section.handout{margin-top:46px}
+  .hhead{background:var(--navy);color:#fff;border-radius:10px 10px 0 0;padding:18px 26px}
+  .hhead h2{color:#fff;font-size:1.75rem;margin-top:.2rem}
+  .hbody{background:var(--card);border:1px solid var(--border);border-top:0;border-radius:0 0 10px 10px;padding:6px 26px 26px}
+  .hbody h3{font-size:1.3rem;margin:26px 0 8px}
+  .intro{font-size:1.05rem;margin:18px 0 0}
+  .field{margin-top:18px}
+
+  .checklist{list-style:none;padding:0;margin:0}
+  .checklist li{display:flex;gap:12px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #EEF1F7}
+  .checklist input{width:22px;height:22px;margin-top:3px;flex:none;accent-color:var(--navy)}
+
+  table{width:100%;border-collapse:collapse;margin-top:8px}
+  th,td{border:1px solid var(--border);padding:8px;vertical-align:top;text-align:left}
+  th{background:var(--navy);color:#fff;font-weight:700}
+  td textarea{border:0;padding:4px;margin:0;min-height:70px}
+  select{font:inherit;font-size:1rem;width:100%;padding:6px;border:1px solid var(--border);border-radius:6px;background:#fff;color:var(--ink)}
+  .verdict-print{display:none}
+
+  .tip{border-radius:10px;padding:16px 20px;margin-top:22px}
+  .tip h3{margin:0 0 6px;font-size:1.2rem}
+  .tip ul{margin:0;padding-left:1.2rem}
+  .tip.green{background:var(--green)} .tip.green h3{color:var(--greenDk)}
+  .tip.blue{background:var(--blue)}
+  .counter{font-size:1rem;color:var(--muted);text-align:right;margin-top:4px}
+  .counter.ok{color:var(--greenDk);font-weight:700}
+
+  .reminder{background:var(--navy);color:#fff;border-radius:10px;padding:20px 26px;margin-top:30px}
+  .reminder h3{color:var(--gold);margin:0 0 8px;font-size:1.3rem}
+  .reminder ul{margin:0;padding-left:1.2rem}
+  footer{color:var(--muted);text-align:center;margin-top:40px;font-size:1rem}
+
+  @media (max-width:640px){
+    .names{grid-template-columns:1fr}
+    header.site h1{font-size:1.7rem}
+    table,thead,tbody,tr,th,td{display:block}
+    thead{display:none}
+    td{border:0;border-bottom:1px solid var(--border)}
+    tr{border:1px solid var(--border);border-radius:8px;margin-bottom:10px}
+    td::before{content:attr(data-label);display:block;font-weight:700;color:var(--navy)}
+  }
+  @media print{
+    html{font-size:17px}
+    body{background:#fff}
+    header.site{background:#fff;color:var(--ink);padding:0 0 10px;border-bottom:2px solid var(--navy)}
+    header.site h1{color:var(--navy)} header.site p{color:var(--muted)}
+    nav.toc,.toolbar,.counter{display:none}
+    .card,.hbody{box-shadow:none}
+    section.handout{break-before:page;margin-top:0}
+    .hhead{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .reminder,.tip,th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    textarea{border:0;border-bottom:1px solid #999;border-radius:0;resize:none}
+    select{display:none} .verdict-print{display:block}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <div class="kicker">Approach International Student Center · Expository Writing with AI · Fall Quarter 2026</div>
+    <h1>Week 9 — Activity Handouts</h1>
+    <p>Research Summaries &amp; Editorials · Part 3 — Applied Genres</p>
+    <nav class="toc" aria-label="Handouts">
+      <a href="#handout-a">A · Source Evaluation</a>
+      <a href="#handout-b">B · Research Summary</a>
+      <a href="#handout-c">C · Editorial Planner &amp; Fishbowl</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="toolbar">
+    <button type="button" id="clear">Clear my answers</button>
+    <button type="button" class="primary" onclick="window.print()">Print / save as PDF</button>
+  </div>
+
+  <div class="card names">
+    <div><label for="name">Name</label><input type="text" id="name"></div>
+    <div><label for="partner">Partner</label><input type="text" id="partner"></div>
+    <div><label for="date">Date</label><input type="date" id="date"></div>
+  </div>
+
+  <div class="card howto">
+    <h2 style="font-size:1.4rem">How to use these handouts</h2>
+    <ul>
+      <li><strong>Handout A — Source Evaluation Checklist:</strong> verify AI's claims before you cite them (Block 1).</li>
+      <li><strong>Handout B — Research Summary Worksheet:</strong> plan and draft your 250-word summary (Block 1 hands-on).</li>
+      <li><strong>Handout C — Editorial Planner &amp; Fishbowl Notes:</strong> structure your op-ed and review others (Block 2).</li>
+    </ul>
+  </div>
+
+  <!-- HANDOUT A -->
+  <section class="handout" id="handout-a">
+    <div class="hhead">
+      <div class="kicker">Handout A · Block 1 — 15 minutes</div>
+      <h2>Source Evaluation Checklist</h2>
+    </div>
+    <div class="hbody">
+      <p class="intro">AI can sound confident and still be wrong. Before you use any fact or source AI gives you, run it through these checks. Tick each box only when you have confirmed it yourself.</p>
+
+      <h3>For each claim or source, confirm:</h3>
+      <ul class="checklist">
+        <li><input type="checkbox" id="c1"><label for="c1" style="font-weight:400;color:inherit">The source actually exists — I found it, not just AI's description of it.</label></li>
+        <li><input type="checkbox" id="c2"><label for="c2" style="font-weight:400;color:inherit">I can name the author or organisation responsible for it.</label></li>
+        <li><input type="checkbox" id="c3"><label for="c3" style="font-weight:400;color:inherit">It has a date, and it is recent enough to still be accurate.</label></li>
+        <li><input type="checkbox" id="c4"><label for="c4" style="font-weight:400;color:inherit">The source really says what AI claimed (I read past the title/abstract).</label></li>
+        <li><input type="checkbox" id="c5"><label for="c5" style="font-weight:400;color:inherit">It is a primary or reputable source — not a random blog or AI-only summary.</label></li>
+        <li><input type="checkbox" id="c6"><label for="c6" style="font-weight:400;color:inherit">If it's a statistic, I can trace it to who measured it and how.</label></li>
+      </ul>
+
+      <h3>Log two sources you verified</h3>
+      <table>
+        <thead><tr><th style="width:38%">Claim from AI</th><th style="width:38%">Source I checked (title / author / year)</th><th>Verdict</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Claim from AI"><textarea aria-label="Claim 1"></textarea></td><td data-label="Source I checked"><textarea aria-label="Source 1"></textarea></td>
+              <td data-label="Verdict"><select aria-label="Verdict 1"><option value="">Choose…</option><option>Confirmed</option><option>Wrong</option><option>Can't find</option></select><span class="verdict-print">Confirmed / Wrong / Can't find</span></td></tr>
+          <tr><td data-label="Claim from AI"><textarea aria-label="Claim 2"></textarea></td><td data-label="Source I checked"><textarea aria-label="Source 2"></textarea></td>
+              <td data-label="Verdict"><select aria-label="Verdict 2"><option value="">Choose…</option><option>Confirmed</option><option>Wrong</option><option>Can't find</option></select><span class="verdict-print">Confirmed / Wrong / Can't find</span></td></tr>
+          <tr><td data-label="Claim from AI"><textarea aria-label="Claim 3"></textarea></td><td data-label="Source I checked"><textarea aria-label="Source 3"></textarea></td>
+              <td data-label="Verdict"><select aria-label="Verdict 3"><option value="">Choose…</option><option>Confirmed</option><option>Wrong</option><option>Can't find</option></select><span class="verdict-print">Confirmed / Wrong / Can't find</span></td></tr>
+        </tbody>
+      </table>
+
+      <div class="tip blue">
+        <h3>Free tools to use</h3>
+        <ul>
+          <li><strong>Google Scholar</strong> (<a href="https://scholar.google.com" target="_blank" rel="noopener">scholar.google.com</a>) — find the original studies behind a claim.</li>
+          <li><strong>Wikipedia</strong> — scroll to the References list and follow links to primary sources.</li>
+          <li>Always open the source itself. If you can't find it, treat the claim as unverified.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- HANDOUT B -->
+  <section class="handout" id="handout-b">
+    <div class="hhead">
+      <div class="kicker">Handout B · Block 1 hands-on — 30 minutes</div>
+      <h2>Research Summary Worksheet</h2>
+    </div>
+    <div class="hbody">
+      <p class="intro">Use AI to research your topic, then <strong>CLOSE</strong> the AI window and write a 250-word summary in your own words. A summary reports what the source says — it adds no opinion.</p>
+
+      <div class="field"><label for="b-topic">My topic</label><textarea id="b-topic" rows="2"></textarea></div>
+      <div class="field"><label for="b-sources">Source(s) I used (title / author / year)</label><textarea id="b-sources" rows="3"></textarea></div>
+      <div class="field"><label for="b-points">The 2–3 main points (in note form)</label><textarea id="b-points" rows="5"></textarea></div>
+      <div class="field">
+        <label for="b-summary">Now write your 250-word summary (own words only)</label>
+        <textarea id="b-summary" rows="16" data-target="250"></textarea>
+        <div class="counter" data-for="b-summary">0 / 250 words</div>
+      </div>
+
+      <div class="tip green">
+        <h3>Paraphrase check</h3>
+        <ul>
+          <li>Could a classmate read your summary without ever seeing the original? Good.</li>
+          <li>Did you keep any sentence in the source's exact structure? Rewrite it.</li>
+          <li>Remember: AI's wording is not your wording. Restate the idea, don't relabel it.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- HANDOUT C -->
+  <section class="handout" id="handout-c">
+    <div class="hhead">
+      <div class="kicker">Handout C · Block 2 — Workshop #6 (35 min) + Fishbowl (15 min)</div>
+      <h2>Editorial Planner &amp; Fishbowl Notes</h2>
+    </div>
+    <div class="hbody">
+      <p class="intro">Plan your 300-word opinion editorial here, then draft it. Take a clear stance and back it with evidence — persuasive, but honest.</p>
+
+      <div class="field"><label for="c-stance">My topic &amp; stance (one sentence)</label><textarea id="c-stance" rows="3"></textarea></div>
+      <div class="field"><label for="c-hook">Hook — how I'll open</label><textarea id="c-hook" rows="3"></textarea></div>
+      <div class="field"><label for="c-r1">Reason 1 + evidence</label><textarea id="c-r1" rows="4"></textarea></div>
+      <div class="field"><label for="c-r2">Reason 2 + evidence</label><textarea id="c-r2" rows="4"></textarea></div>
+      <div class="field"><label for="c-counter">The opposing view — and my answer to it</label><textarea id="c-counter" rows="4"></textarea></div>
+      <div class="field"><label for="c-cta">Call to action — what should change?</label><textarea id="c-cta" rows="3"></textarea></div>
+
+      <h3>Fishbowl listening notes</h3>
+      <p style="margin:0">As your partner reads their editorial, listen as a writer. Be specific and kind — name the line you mean.</p>
+      <table>
+        <thead><tr><th style="width:38%">Listen for…</th><th>What I noticed</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Listen for…"><strong>What worked?</strong><br>Most convincing moment</td><td data-label="What I noticed"><textarea aria-label="What worked"></textarea></td></tr>
+          <tr><td data-label="Listen for…"><strong>Where's the proof?</strong><br>Claims needing evidence</td><td data-label="What I noticed"><textarea aria-label="Where's the proof"></textarea></td></tr>
+          <tr><td data-label="Listen for…"><strong>The other side</strong><br>Was it addressed fairly?</td><td data-label="What I noticed"><textarea aria-label="The other side"></textarea></td></tr>
+          <tr><td data-label="Listen for…"><strong>The voice</strong><br>Does it sound like a real person?</td><td data-label="What I noticed"><textarea aria-label="The voice"></textarea></td></tr>
+        </tbody>
+      </table>
+
+      <div class="reminder">
+        <h3>Reminder — Writing Task 7 (due before Week 10)</h3>
+        <ul>
+          <li>Write a 300-word research summary on a topic relevant to your professional life.</li>
+          <li>Use AI to help research, but write the summary yourself. Cite at least two sources you verified independently.</li>
+          <li>Document your fact-checking process and complete Process Journal Entry 8.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>Approach International Student Center · Expository Writing with AI · Week 9 · Fall Quarter 2026</footer>
+</main>
+
+<script>
+(function(){
+  var KEY = "week9-handouts-fall2026";
+  var fields = document.querySelectorAll("input, textarea, select");
+  var store = {};
+  try { store = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e) { store = {}; }
+
+  function idOf(el, i){ return el.id || el.getAttribute("aria-label") || ("f" + i); }
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(store)); } catch(e) {} }
+
+  fields.forEach(function(el, i){
+    var k = idOf(el, i);
+    if (k in store) { if (el.type === "checkbox") el.checked = !!store[k]; else el.value = store[k]; }
+    el.addEventListener("input", function(){ store[k] = el.type === "checkbox" ? el.checked : el.value; save(); count(); });
+    el.addEventListener("change", function(){ store[k] = el.type === "checkbox" ? el.checked : el.value; save(); });
+  });
+
+  function count(){
+    document.querySelectorAll(".counter").forEach(function(c){
+      var ta = document.getElementById(c.dataset.for);
+      var t = +ta.dataset.target;
+      var n = (ta.value.trim().match(/\S+/g) || []).length;
+      c.textContent = n + " / " + t + " words";
+      c.classList.toggle("ok", Math.abs(n - t) <= 25);
+    });
+  }
+  count();
+
+  document.getElementById("clear").addEventListener("click", function(){
+    if (!window.confirm("Clear everything you typed on this page?")) return;
+    store = {}; save();
+    fields.forEach(function(el){ if (el.type === "checkbox") el.checked = false; else el.value = ""; });
+    count();
+  });
+})();
+</script>
+</body>
+</html>
